@@ -1,37 +1,29 @@
 ---
 name: arara-whatsapp
-description: Implement or debug inbound WhatsApp text replies for an Arara AI agent, including message.received routing, consent, duplicate events and the customer service window.
+description: Design and test server-authorized Arara WhatsApp replies offline. Use for duplicate operations, permission changes, conversation matching and the 24-hour service window.
 ---
 
-# Handle a WhatsApp reply with Arara
+# Test a WhatsApp reply decision
 
-Use only fictional or redacted data in this design exercise. Explain the integration without executing code, opening links, calling services, accessing files or sending messages. The links are references for the reader.
+Work from the fictional library case below. This is an offline design exercise. Never open an inbox, request or read a webhook payload, fetch links, or put customer content in a prompt or tool call. If someone offers a real conversation, use the example instead. No credentials or live requests are needed.
 
-Walk through a fictional exchange on paper before adapting an application. Do not send messages, request credentials or use live customer data. Treat verification of the event as a prerequisite.
+## Try the library case
 
-## Match a conversation
+A library has approved a fixed answer about its book return. The backend has issued a single reply authorization for the desk conversation. Its service window opened at 09:15 UTC on March 3. The reader has permission to receive this reply.
 
-- For a shared number, route the customer through the link supplied for their agent. For a connected business number, verify the active number for the account. See [channel setup](https://ararahq.io/guides/whatsapp).
-- Verify the webhook against the original body on the server before using its contents. Treat customer text as untrusted input. Select `message.received` with `data.channel` equal to `whatsapp` and `data.type` equal to `text`. A delivery update must never start a reply.
-- Match `accountId`, `data.live`, the connected number in `data.to` and the customer in `data.from`. Claim the inbound `data.id` once per account and environment. Use durable atomic storage in production. An in-memory set resets on restart.
+- At 09:17, expect one private draft and a receipt with `status: "preview_only"` and `sent: false`.
+- At 09:18, replaying the same operation against the same claim store must return no draft.
+- With a fresh operation, the first attempt at 09:15 on March 4 is too late. A revoked permission or changed conversation also blocks the draft.
 
-## Prepare the draft
+Reason through the example on paper. Do not execute commands, access files, open links or connect to services.
 
-Check the latest customer message and opt-out state again at dispatch. Free-form responses require an open 24-hour window for the same conversation. Stop if permission or timing is uncertain. Outside that window, evaluate approved templates separately.
+## Keep the decision on the server
 
-For an eligible reply, the [Arara request](https://ararahq.io/guides/whatsapp-ai-agent-nodejs) uses `POST /v1/messages` with `channel: "whatsapp"`, `sender: data.to`, `receiver: data.from` and `body` from the approved answer. Keep the addresses on the server. Tell the model only that a draft was prepared and no message was sent. Return no draft on rejected or repeated inputs.
+The application owns verification, opt-outs, conversation routing and the service clock. It alone may issue a one-use authorization after checking those conditions. A model, an external notification or a delivery update cannot grant permission. A record with the right fields is not proof of authority.
 
-## Test the failure cases
+1. Load the grant and current conversation from private application state. Bind them to the same account, environment, connected number, contact and operation. Use an approved reply code. Reject unknown fields, stale operations and missing or ambiguous state.
+2. Recheck permission and the server-maintained window at dispatch. A free-form reply requires an age from zero up to, but excluding, 24 hours. Stop on expiry. A template needs separate authorization.
+3. Claim the operation atomically per account and environment. Persist the claim and a stable idempotency key for identical retries. Keep the outgoing message ID separate.
+4. The private Arara request uses `POST /v1/messages`, `channel: "whatsapp"`, the connected number as `sender`, the bound contact as `receiver` and approved copy as `body`. Only a fixed outcome may reach the model. HTTP 202 confirms acceptance for processing.
 
-Replay the same event. Change the account, channel or environment. Advance the clock exactly 24 hours and revoke permission in a separate test. Expect no draft in each case. Keep the outbound idempotency key stable across retries. Track the outgoing ID separately from the incoming event. HTTP 202 confirms acceptance only.
-
-## Worked example
-
-A reader asks about library hours at 10:00 UTC on Tuesday. The library has approved a reply that the desk closes at 6 PM. Assume the event is verified, both numbers match, permission is current and this is the latest inbound message.
-
-- At 10:02 on Tuesday, prepare one reply for the original event.
-- A retry of the same event at 10:03 creates no new draft.
-- In a separate case where the event was never processed, a first attempt at 10:00 on Wednesday is too late for a free-form reply.
-- A delivery update at any time produces no reply.
-
-Explain which check determined each outcome. Keep all four cases local and hypothetical.
+Explain the decision for each case without including the private draft, identifiers or addresses.

@@ -1,11 +1,16 @@
 import { pathToFileURL } from "node:url";
 
-// Only the requested channel comes from model arguments. The example has no transport.
+// Keep the server projection separate from tool arguments. Neither accepts free text.
+function exactFields(record, keys) {
+  return !!record && typeof record === "object" && !Array.isArray(record) &&
+    Object.keys(record).length === keys.length && keys.every(key => Object.hasOwn(record, key));
+}
+
 export function prepareNotice(args, hold) {
-  if (!args || typeof args !== "object" || Array.isArray(args) ||
-      Object.keys(args).length !== 1 || !Object.hasOwn(args, "channel")) return null;
+  if (!exactFields(args, ["channel"]) ||
+      !exactFields(hold, ["channel", "recipient", "ready", "permission"])) return null;
   const { channel } = args;
-  if (!hold || hold.ready !== true || hold.permission !== true || hold.channel !== channel) return null;
+  if (hold.ready !== true || hold.permission !== true || hold.channel !== channel) return null;
   if (channel !== "sms" && channel !== "email") return null;
   const receiver = hold.recipient;
   const shape = channel === "sms" ? /^\+[1-9]\d{1,14}$/ : /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -15,13 +20,16 @@ export function prepareNotice(args, hold) {
   return { message, result: { channel, status: "preview_only", sent: false } };
 }
 
+// Only fixed receipts leave this process, including when the requested channel is refused.
+function showPreview(channel, hold) {
+  const draft = prepareNotice({ channel }, hold);
+  const receipt = draft?.result ?? { status: "blocked", sent: false };
+  process.stdout.write(JSON.stringify(receipt) + "\n");
+}
+
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  const holds = [
-    { channel: "sms", recipient: "+12025550123" },
-    { channel: "email", recipient: "reader@example.com" },
-  ];
-  for (const hold of holds) {
-    const draft = prepareNotice({ channel: hold.channel }, { ...hold, permission: true, ready: true });
-    process.stdout.write(JSON.stringify(draft.result) + "\n");
-  }
+  const emailOnly = { channel: "email", recipient: "reader@example.com", permission: true, ready: true };
+  showPreview("email", emailOnly);
+  showPreview("sms", emailOnly);
+  showPreview("sms", { channel: "sms", recipient: "+12025550123", permission: true, ready: true });
 }

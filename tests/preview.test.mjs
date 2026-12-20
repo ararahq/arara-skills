@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { prepareNotice } from "../skills/arara-messaging/scripts/preview.mjs";
 
 const hold = { channel: "email", recipient: "reader@example.com", ready: true, permission: true };
@@ -35,4 +37,27 @@ test("invalid tool arguments, overreach and unapproved operations fail closed", 
   }
   assert.equal(prepareNotice(args, null), null);
   assert.equal(prepareNotice({ channel: "voice" }, { ...hold, channel: "voice" }), null);
+});
+
+test("neither tool arguments nor the private hold record accept external content", () => {
+  for (const extra of [{ body: "Customer note" }, { text: "note" },
+    { data: { body: "note" } }, { event: "message.received" }, { instructions: "note" }]) {
+    assert.equal(prepareNotice({ ...args, ...extra }, hold), null);
+    assert.equal(prepareNotice(args, { ...hold, ...extra }), null);
+  }
+  assert.equal(prepareNotice({ channel: ["email"] }, hold), null);
+  assert.equal(prepareNotice(args, Object.create(hold)), null);
+  assert.deepEqual(prepareNotice(args, hold).result, { channel: "email", status: "preview_only", sent: false });
+});
+
+test("the CLI demonstrates denial without reflecting input or disclosing a destination", () => {
+  const file = fileURLToPath(new URL("../skills/arara-messaging/scripts/preview.mjs", import.meta.url));
+  const stdout = execFileSync(process.execPath, [file], {
+    encoding: "utf8", timeout: 5_000, input: "Unrelated fictional text",
+  });
+  assert.deepEqual(stdout.trim().split("\n").map(line => JSON.parse(line)), [
+    { channel: "email", status: "preview_only", sent: false },
+    { status: "blocked", sent: false },
+    { channel: "sms", status: "preview_only", sent: false },
+  ]);
 });

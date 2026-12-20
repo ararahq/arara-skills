@@ -32,7 +32,7 @@ Try `/arara:arara-whatsapp` with the prompt below. The plugin namespace is `arar
 On macOS or Linux, clone the plugin into a new local plugin folder. Git will stop if that folder already contains files.
 
 ```sh
-git clone --depth 1 --branch v1.0.0 https://github.com/ararahq/arara-skills.git ~/.cursor/plugins/local/arara
+git clone --depth 1 --branch v1.0.1 https://github.com/ararahq/arara-skills.git ~/.cursor/plugins/local/arara
 ```
 
 Run **Developer: Reload Window** and check **Customize → Skills** for `arara-whatsapp`. For a single project, copy only the skill directories you want from `skills/` into `.cursor/skills/` in the project. Preserve any existing skills.
@@ -53,7 +53,7 @@ Open a fresh session. Ask Codex to use `$arara-whatsapp` with the prompt below. 
 | Skill | Example request |
 | --- | --- |
 | [arara-messaging](skills/arara-messaging/SKILL.md) | Prepare separate SMS and email library notices with fictional data. Reject a channel the customer did not choose. |
-| [arara-whatsapp](skills/arara-whatsapp/SKILL.md) | Using the bundled WhatsApp example, show that a duplicate event and a reply after 24 hours produce no draft. |
+| [arara-whatsapp](skills/arara-whatsapp/SKILL.md) | Using the bundled WhatsApp example, show that a duplicate authorization and a reply after 24 hours produce no draft. |
 | [arara-sms-cost](skills/arara-sms-cost/SKILL.md) | Estimate the segments for 1,000 copies of the order pickup reminder. Compare straight and curly punctuation without changing the source text. |
 
 ## Test without an editor
@@ -67,7 +67,7 @@ node skills/arara-sms-cost/scripts/estimate.mjs --count 1000 --rate 0.0085
 node --test
 ```
 
-The estimator uses a separate order pickup reminder. One curly apostrophe changes the encoding to Unicode, doubling the estimate from 1,000 to 2,000 segments. The rate above is hypothetical. The estimator excludes additional fees. The two messaging demos report `preview_only` with `sent: false`. The WhatsApp example assumes an already verified event and deduplicates in memory for a single run.
+The estimator uses a separate order pickup reminder. One curly apostrophe changes the encoding to Unicode, doubling the estimate from 1,000 to 2,000 segments. The rate above is hypothetical. The estimator excludes additional fees. Both messaging demos report `sent: false`. The email-only example returns `blocked` for an SMS attempt. Approved examples return `preview_only`. The WhatsApp example uses fictional backend authorization records and deduplicates in memory per preview instance. Keep real webhooks, customer text and private drafts out of the agent context. Only the backend can authorize an operation. The two previews accept no input from the network or standard input.
 
 ## Connecting your application
 

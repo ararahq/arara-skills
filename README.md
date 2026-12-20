@@ -1,10 +1,20 @@
 # Arara skills for Claude Code, Cursor and Codex
 
-Build messaging features for AI agents with [Arara](https://ararahq.io). Try a library pickup notification, test a WhatsApp reply or check how punctuation changes the cost of an SMS batch. The examples run locally with Node.js 22 or later. They need no API key or dependencies and send no messages.
+Build messaging features for AI agents with [Arara](https://ararahq.io). Preview SMS and email notifications, test WhatsApp replies and estimate US SMS costs.
 
-## Install from AraraHQ
+## Install with [skills.sh](https://skills.sh)
 
-Choose your editor. These instructions use the AraraHQ repository directly. Check your workspace policy before adding a plugin. Use only one installation method per editor.
+Run this in your project directory.
+
+```sh
+npx skills add ararahq/arara-skills
+```
+
+For WhatsApp alone, append `--skill arara-whatsapp`. Open a fresh session and [try a prompt](#what-to-try). The examples run locally with Node.js 22 or later. They need no API key or dependencies and send no messages.
+
+## Install as a plugin
+
+If you prefer your editor's plugin system, choose one option below. Skip this step if you already installed the skills with the CLI. Check your workspace policy before adding a plugin.
 
 ### Claude Code
 

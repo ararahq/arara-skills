@@ -27,6 +27,8 @@ claude plugin install arara@ararahq
 
 Try `/arara:arara-whatsapp` with the prompt below. The plugin namespace is `arara` and the marketplace name is `ararahq`.
 
+[Test duplicate replies and the 24-hour WhatsApp window with Claude Code](https://ararahq.io/guides/claude-code).
+
 ### Cursor
 
 On macOS or Linux, clone the plugin into a new local plugin folder. Git will stop if that folder already contains files.
@@ -36,6 +38,8 @@ git clone --depth 1 --branch v1.0.1 https://github.com/ararahq/arara-skills.git 
 ```
 
 Run **Developer: Reload Window** and check **Customize → Skills** for `arara-whatsapp`. For a single project, copy only the skill directories you want from `skills/` into `.cursor/skills/` in the project. Preserve any existing skills.
+
+[Check SMS and email preferences in Cursor](https://ararahq.io/guides/cursor).
 
 ### Codex
 
@@ -47,6 +51,8 @@ codex plugin add arara@ararahq
 ```
 
 Open a fresh session. Ask Codex to use `$arara-whatsapp` with the prompt below. For a single project, you can instead copy the relevant directories from `skills/` into `.agents/skills/` in that project.
+
+[Estimate US SMS segments and costs with Codex](https://ararahq.io/guides/codex).
 
 ## What to try
 

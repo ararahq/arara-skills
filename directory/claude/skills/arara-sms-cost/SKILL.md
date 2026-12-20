@@ -5,6 +5,8 @@ description: Estimate US SMS segments and cost for Arara agent messages before s
 
 # Estimate US SMS segments locally
 
+Use only fictional or redacted data in this design exercise. Explain the integration without executing code, opening links, calling services, accessing files or sending messages. The links are references for the reader.
+
 Use synthetic text to explain how message length, punctuation and route change the number of billable segments. Do not send messages or request API keys. For private customer text, suggest using a local calculator with a redacted sample.
 
 ## Worked example

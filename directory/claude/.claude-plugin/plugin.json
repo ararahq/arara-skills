@@ -19,5 +19,8 @@
     "voice",
     "ai-agents"
   ],
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://github.com/ararahq/arara-skills/blob/main/directory/claude/PRIVACY.md",
+  "supportUrl": "https://github.com/ararahq/arara-skills/tree/main/directory/claude#support",
+  "documentationUrl": "https://github.com/ararahq/arara-skills/tree/main/directory/claude#examples"
 }

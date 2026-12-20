@@ -1,0 +1,23 @@
+{
+  "name": "arara",
+  "version": "1.0.0",
+  "description": "Design Arara messaging integrations for AI agents. Check channel permissions, reason through WhatsApp replies and estimate US SMS segments from sample text.",
+  "author": {
+    "name": "AraraHQ",
+    "url": "https://ararahq.io"
+  },
+  "homepage": "https://ararahq.io",
+  "repository": "https://github.com/ararahq/arara-skills",
+  "license": "MIT",
+  "keywords": [
+    "arara",
+    "messaging",
+    "whatsapp",
+    "sms",
+    "email",
+    "rcs",
+    "voice",
+    "ai-agents"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}

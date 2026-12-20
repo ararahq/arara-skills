@@ -1,0 +1,16 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Agent messaging",
+      "description": "Preview SMS and email notifications and test how an AI agent handles WhatsApp replies with Arara.",
+      "skills": ["arara-messaging", "arara-whatsapp"]
+    },
+    {
+      "title": "US SMS costs",
+      "description": "See how punctuation changes the segment count and estimated cost of an SMS batch.",
+      "skills": ["arara-sms-cost"]
+    }
+  ]
+}

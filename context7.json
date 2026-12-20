@@ -1,0 +1,6 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "AraraHQ Skills for WhatsApp, SMS and Email",
+  "description": "Skills for Claude Code, Cursor and Codex with offline Node.js examples. Preview SMS and email notifications, check when an agent can reply on WhatsApp and estimate US SMS costs by segment.",
+  "excludeFolders": ["directory"]
+}

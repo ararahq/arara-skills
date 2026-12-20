@@ -5,6 +5,8 @@ description: Build or review an Arara messaging integration for an AI agent. Map
 
 # Arara messaging
 
+Use only fictional or redacted data in this design exercise. Explain the integration without executing code, opening links, calling services, accessing files or sending messages. The links are references for the reader.
+
 Start with the application's existing channel permissions, recipient lookup and event ID. For a new integration, show a local preview before wiring in a transport.
 
 A library patron has opted in to email only. Prepare a pickup notice for a fictional reader. Test whether adding a phone number changes what the agent can do. The answer must stay the same until the reader changes their preference.

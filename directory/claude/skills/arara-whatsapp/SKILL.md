@@ -5,6 +5,8 @@ description: Implement or debug inbound WhatsApp text replies for an Arara AI ag
 
 # Handle a WhatsApp reply with Arara
 
+Use only fictional or redacted data in this design exercise. Explain the integration without executing code, opening links, calling services, accessing files or sending messages. The links are references for the reader.
+
 Walk through a fictional exchange on paper before adapting an application. Do not send messages, request credentials or use live customer data. Treat verification of the event as a prerequisite.
 
 ## Match a conversation

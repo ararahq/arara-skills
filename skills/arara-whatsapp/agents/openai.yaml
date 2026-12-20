@@ -1,0 +1,4 @@
+interface:
+  display_name: "Arara WhatsApp"
+  short_description: "Handle WhatsApp replies and duplicate webhooks"
+  default_prompt: "Use $arara-whatsapp to test an inbound WhatsApp reply with a fictional event."

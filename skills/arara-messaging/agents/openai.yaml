@@ -1,0 +1,4 @@
+interface:
+  display_name: "Arara Messaging"
+  short_description: "Build and test Arara messaging workflows"
+  default_prompt: "Use $arara-messaging to draft an offline SMS and email integration."

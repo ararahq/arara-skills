@@ -7,7 +7,7 @@ This edition contains three instruction-only skills for designing messaging inte
 No test account is required. Try these prompts using the fictional data in the skills.
 
 1. “Use arara-messaging. A reader only asked for email updates. Explain which pickup notice an agent can prepare if the reader also has a phone number on file.”
-2. “Use arara-whatsapp. A reader asks about opening hours on Tuesday at 10:00 UTC. Compare an immediate reply, a retry of the same event and a first attempt exactly 24 hours later.”
+2. “Use arara-whatsapp. Use the approved library reply in the example. Compare an immediate draft, a retry of the same operation and a first attempt exactly 24 hours later.”
 3. “Use arara-sms-cost. Show how a curly apostrophe changes the number of segments for 1,000 copies of the sample order reminder. Do not assume a price.”
 
 Expect an email-only draft in the first case, one permitted reply in the second, and 2,000 versus 1,000 segments in the third. No example sends a message.

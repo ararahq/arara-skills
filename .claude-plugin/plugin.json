@@ -1,6 +1,6 @@
 {
   "name": "arara",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build messaging for AI agents with Arara. Prepare SMS and email, handle WhatsApp replies, and estimate US SMS costs with offline examples.",
   "author": {
     "name": "AraraHQ",

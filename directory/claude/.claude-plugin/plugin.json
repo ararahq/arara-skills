@@ -1,6 +1,6 @@
 {
   "name": "arara",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Design Arara messaging integrations for AI agents. Check channel permissions, reason through WhatsApp replies and estimate US SMS segments from sample text.",
   "author": {
     "name": "AraraHQ",

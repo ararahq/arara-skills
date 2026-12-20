@@ -1,0 +1,4 @@
+interface:
+  display_name: "Arara SMS Cost"
+  short_description: "Estimate US SMS segments and costs locally"
+  default_prompt: "Use $arara-sms-cost to compare two versions of a sample text."

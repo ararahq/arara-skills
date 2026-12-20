@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "arara",
+  "version": "1.0.0",
+  "description": "Build messaging for AI agents with Arara. Prepare SMS and email, handle WhatsApp replies, and estimate US SMS costs with offline examples.",
+  "author": {
+    "name": "AraraHQ",
+    "url": "https://ararahq.io"
+  },
+  "homepage": "https://ararahq.io",
+  "repository": "https://github.com/ararahq/arara-skills",
+  "license": "MIT",
+  "keywords": [
+    "arara",
+    "messaging",
+    "whatsapp",
+    "sms",
+    "email",
+    "rcs",
+    "voice",
+    "ai-agents"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Arara",
+        "shortDescription": "Build messaging workflows for AI agents",
+        "longDescription": "Connect your app to Arara for WhatsApp, SMS, email, voice and RCS. Test reply handling and estimate US SMS segments locally using fictional messages. This plugin contains developer skills and offline examples. It cannot send messages or access your Arara account.",
+        "developerName": "AraraHQ",
+        "category": "Developer Tools",
+        "websiteURL": "https://ararahq.io",
+        "privacyPolicyURL": "https://ararahq.com/politica-privacidade",
+        "defaultPrompt": [
+          "Build an offline Arara SMS and email example in Node.js.",
+          "Test how my WhatsApp agent handles a duplicate reply.",
+          "Compare US SMS segment costs for two versions of a reminder."
+        ],
+        "brandColor": "#191919",
+        "composerIcon": "./assets/arara.png",
+        "logo": "./assets/arara.png"
+      }
+    }
+  }
+}

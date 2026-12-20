@@ -1,0 +1,24 @@
+{
+  "name": "arara",
+  "version": "1.0.0",
+  "description": "Build messaging for AI agents with Arara. Prepare SMS and email, handle WhatsApp replies, and estimate US SMS costs with offline examples.",
+  "author": {
+    "name": "AraraHQ",
+    "url": "https://ararahq.io"
+  },
+  "homepage": "https://ararahq.io",
+  "repository": "https://github.com/ararahq/arara-skills",
+  "license": "MIT",
+  "keywords": [
+    "arara",
+    "messaging",
+    "whatsapp",
+    "sms",
+    "email",
+    "rcs",
+    "voice",
+    "ai-agents"
+  ],
+  "displayName": "Arara",
+  "logo": "assets/arara.svg"
+}

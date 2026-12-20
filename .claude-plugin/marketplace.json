@@ -1,0 +1,28 @@
+{
+  "name": "ararahq",
+  "owner": {
+    "name": "AraraHQ",
+    "url": "https://ararahq.io"
+  },
+  "metadata": {
+    "description": "Developer skills for the Arara messaging API."
+  },
+  "plugins": [
+    {
+      "name": "arara",
+      "source": "./",
+      "description": "Build messaging for AI agents with Arara. Prepare SMS and email, handle WhatsApp replies, and estimate US SMS costs with offline examples.",
+      "category": "developer-tools",
+      "tags": [
+        "arara",
+        "messaging",
+        "whatsapp",
+        "sms",
+        "email",
+        "rcs",
+        "voice",
+        "ai-agents"
+      ]
+    }
+  ]
+}

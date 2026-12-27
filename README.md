@@ -34,7 +34,7 @@ Try `/arara:arara-whatsapp` with the prompt below. The plugin namespace is `arar
 On macOS or Linux, clone the plugin into a new local plugin folder. Git will stop if that folder already contains files.
 
 ```sh
-git clone --depth 1 --branch v1.0.1 https://github.com/ararahq/arara-skills.git ~/.cursor/plugins/local/arara
+git clone --depth 1 --branch v1.0.2 https://github.com/ararahq/arara-skills.git ~/.cursor/plugins/local/arara
 ```
 
 Run **Developer: Reload Window** and check **Customize → Skills** for `arara-whatsapp`. For a single project, copy only the skill directories you want from `skills/` into `.cursor/skills/` in the project. Preserve any existing skills.
@@ -61,6 +61,12 @@ Open a fresh session. Ask Codex to use `$arara-whatsapp` with the prompt below. 
 | [arara-messaging](skills/arara-messaging/SKILL.md) | Prepare separate SMS and email library notices with fictional data. Reject a channel the customer did not choose. |
 | [arara-whatsapp](skills/arara-whatsapp/SKILL.md) | Using the bundled WhatsApp example, show that a duplicate authorization and a reply after 24 hours produce no draft. |
 | [arara-sms-cost](skills/arara-sms-cost/SKILL.md) | Estimate the segments for 1,000 copies of the order pickup reminder. Compare straight and curly punctuation without changing the source text. |
+
+### One endpoint for three channels
+
+The [bundled OpenAPI 3.1 file](skills/arara-messaging/references/openapi.json) lets your editor check the HTTP contract offline. This snapshot matches [Arara’s public specification](https://ararahq.io/openapi.json) as of December 27, 2026. Check for changes before deployment.
+
+For an agent that replies on WhatsApp, texts customers and emails receipts, see the [Node.js example](https://github.com/ararahq/agent-examples/tree/main/examples/whatsapp-sms-email). It shows three separate requests and a fake fetch. You can run the tests offline without an account. Production access and channel activation require approval.
 
 ## Test without an editor
 
